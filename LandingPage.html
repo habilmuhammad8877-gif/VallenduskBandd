@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vallendusk - Black Clouds Gathering</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: rgb(34, 42, 29);
+    color: rgb(255, 255, 255);
+    font-family: "Courier New", monospace;
+}
+
+/* NOISE EFFECT */
+body::before {
+    content: "";
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: url("https://grainy-gradients.vercel.app/noise.svg");
+    opacity: 0.12;
+    pointer-events: none;
+    z-index: 10;
+}
+
+/* HERO BACKGROUND */
+.hero {
+    height: 100vh;
+    background: url("vallendusk2.jpg") center/cover no-repeat;
+    position: relative;
+    z-index: 1;
+}
+
+/* OVERLAY GRADASI */
+.global-overlay {
+    position: relative;
+    z-index: 2;
+    background: linear-gradient(
+        to bottom,
+        rgba(37, 35, 35, 0.3) 0%,
+        rgba(10, 10, 10, 0.7) 30%,
+        rgba(20, 20, 25, 0.9) 60%,
+        rgb(15, 15, 18) 100%
+    );
+}
+
+/* SECTION */
+.section {
+    padding: 80px 20px;
+    text-align: center;
+    background: transparent;
+}
+
+.section h2 {
+    letter-spacing: 5px;
+    margin-bottom: 20px;
+    text-shadow: 0 0 5px rgba(0,0,0,0.5);
+    font-size: 28px;
+}
+
+/* TRACK LIST */
+.track {
+    opacity: 0.7;
+    margin: 10px 0;
+    font-size: 18px;
+}
+
+/* HISTORY VIDEO SECTION */
+.history-video-container {
+    max-width: 800px;
+    margin: 40px auto;
+    background: rgba(0,0,0,0.5);
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 25px;
+    transition: all 0.3s ease;
+}
+
+.history-video-container:hover {
+    border-color: rgba(255,255,255,0.25);
+    background: rgba(0,0,0,0.7);
+}
+
+.history-video-container h3 {
+    font-size: 20px;
+    letter-spacing: 4px;
+    margin-bottom: 8px;
+    color: #c9a03d;
+}
+
+.history-video-container .sub {
+    font-size: 11px;
+    opacity: 0.6;
+    margin-bottom: 20px;
+    letter-spacing: 2px;
+}
+
+.video-wrapper {
+    position: relative;
+    padding-bottom: 56.25%;
+    height: 0;
+    overflow: hidden;
+    margin-bottom: 20px;
+}
+
+.video-wrapper iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    filter: grayscale(30%) contrast(120%) brightness(0.8);
+    transition: all 0.4s ease;
+}
+
+.video-wrapper iframe:hover {
+    filter: grayscale(0%) contrast(100%) brightness(1);
+}
+
+.history-caption {
+    text-align: left;
+    font-size: 13px;
+    opacity: 0.8;
+    line-height: 1.6;
+}
+
+.history-caption p {
+    margin: 10px 0;
+}
+
+.history-highlight {
+    color: #c9a03d;
+    letter-spacing: 1px;
+}
+
+.history-badge {
+    display: inline-block;
+    background: rgba(201,160,61,0.2);
+    border: 1px solid rgba(201,160,61,0.5);
+    padding: 5px 12px;
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-top: 15px;
+}
+
+/* YOUTUBE EMBED - GRID 3 KOLOM */
+.music-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+    margin: 40px auto;
+    max-width: 1300px;
+}
+
+.music-item {
+    flex: 1;
+    min-width: 280px;
+    max-width: 380px;
+    background: rgba(0,0,0,0.4);
+    padding: 20px;
+    border: 1px solid rgba(255,255,255,0.08);
+    transition: all 0.3s ease;
+}
+
+.music-item:hover {
+    border-color: rgba(255,255,255,0.2);
+    background: rgba(0,0,0,0.6);
+    transform: translateY(-5px);
+}
+
+.music-item h3 {
+    font-size: 18px;
+    letter-spacing: 3px;
+    margin-bottom: 10px;
+    opacity: 0.9;
+}
+
+.music-item .album {
+    font-size: 11px;
+    opacity: 0.6;
+    margin-bottom: 15px;
+}
+
+.youtube-embed {
+    width: 100%;
+    background: #000;
+    border: 1px solid rgba(255,255,255,0.1);
+}
+
+.youtube-embed iframe {
+    display: block;
+    width: 100%;
+    height: 215px;
+    filter: grayscale(40%) contrast(130%) brightness(0.75);
+    transition: all 0.4s ease;
+}
+
+.youtube-embed iframe:hover {
+    filter: grayscale(0%) contrast(100%) brightness(1);
+}
+
+/* ABOUT GRID (LINEUP) */
+.about-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 40px;
+    margin-top: 40px;
+}
+
+.about-link {
+    text-decoration: none;
+    color: white;
+    transition: all 0.3s ease;
+    display: block;
+}
+
+.about-link:hover {
+    transform: translateY(-8px);
+}
+
+.about-photo {
+    width: 220px;
+    text-align: center;
+}
+
+.about-photo img {
+    width: 180px;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 2px solid rgba(255,255,255,0.2);
+    filter: grayscale(100%) contrast(120%);
+    transition: all 0.3s ease;
+}
+
+.about-link:hover .about-photo img {
+    filter: grayscale(30%) contrast(110%);
+    border-color: rgba(255,255,255,0.6);
+    transform: scale(1.02);
+}
+
+.about-name {
+    margin-top: 15px;
+    font-size: 18px;
+    letter-spacing: 3px;
+}
+
+.about-role {
+    font-size: 11px;
+    opacity: 0.6;
+    margin-top: 6px;
+    text-transform: uppercase;
+}
+
+/* MERCH SECTION */
+.merch-link {
+    display: inline-block;
+    background: rgba(0,0,0,0.6);
+    border: 2px solid rgba(255,255,255,0.2);
+    padding: 20px 40px;
+    margin: 20px auto;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    color: white;
+}
+
+.merch-link:hover {
+    border-color: rgba(255,255,255,0.6);
+    background: rgba(0,0,0,0.8);
+    transform: scale(1.02);
+}
+
+.merch-link h3 {
+    font-size: 24px;
+    letter-spacing: 5px;
+    margin-bottom: 10px;
+}
+
+.merch-link p {
+    font-size: 12px;
+    opacity: 0.7;
+    letter-spacing: 2px;
+}
+
+.merch-items {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.merch-category {
+    background: rgba(0,0,0,0.4);
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 15px 25px;
+    min-width: 120px;
+}
+
+.merch-category h4 {
+    font-size: 14px;
+    letter-spacing: 2px;
+    margin-bottom: 5px;
+}
+
+.merch-category p {
+    font-size: 11px;
+    opacity: 0.6;
+}
+
+/* TOUR SCHEDULE */
+.tour-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 25px;
+    max-width: 1000px;
+    margin: 40px auto 0;
+}
+
+.tour-date {
+    background: rgba(0,0,0,0.5);
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 20px 25px;
+    min-width: 250px;
+    flex: 1;
+    transition: all 0.3s ease;
+}
+
+.tour-date:hover {
+    border-color: rgba(255,255,255,0.3);
+    transform: translateY(-5px);
+    background: rgba(0,0,0,0.7);
+}
+
+.tour-day {
+    font-size: 20px;
+    letter-spacing: 3px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.tour-city {
+    font-size: 22px;
+    letter-spacing: 4px;
+    margin-bottom: 10px;
+    color: #ccc;
+}
+
+.tour-venue {
+    font-size: 12px;
+    opacity: 0.6;
+    margin-bottom: 5px;
+}
+
+.tour-info {
+    font-size: 11px;
+    opacity: 0.5;
+    margin-top: 10px;
+}
+
+/* TICKETING SECTION */
+.ticket-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+    max-width: 1200px;
+    margin: 40px auto 0;
+}
+
+.ticket-card {
+    flex: 1;
+    min-width: 260px;
+    max-width: 320px;
+    background: rgba(0,0,0,0.5);
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 30px 20px;
+    transition: all 0.3s ease;
+    text-align: center;
+}
+
+.ticket-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(255,255,255,0.3);
+    background: rgba(0,0,0,0.7);
+}
+
+.ticket-type {
+    font-size: 24px;
+    letter-spacing: 5px;
+    margin-bottom: 15px;
+}
+
+.ticket-price {
+    font-size: 32px;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+    color: #c9a03d;
+}
+
+.ticket-price small {
+    font-size: 12px;
+    opacity: 0.6;
+}
+
+.ticket-benefits {
+    list-style: none;
+    margin: 20px 0;
+    text-align: left;
+    padding-left: 20px;
+}
+
+.ticket-benefits li {
+    margin: 10px 0;
+    font-size: 12px;
+    opacity: 0.7;
+    letter-spacing: 1px;
+}
+
+.ticket-benefits li::before {
+    content: "⛧ ";
+    color: #c9a03d;
+}
+
+.ticket-button {
+    display: inline-block;
+    background: rgba(0,0,0,0.6);
+    border: 1px solid rgba(255,255,255,0.3);
+    padding: 12px 30px;
+    margin-top: 20px;
+    color: white;
+    text-decoration: none;
+    letter-spacing: 3px;
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+.ticket-button:hover {
+    background: rgba(201,160,61,0.2);
+    border-color: #c9a03d;
+    transform: scale(1.02);
+}
+
+/* REGULAR CARD */
+.ticket-card.regular {
+    border-top: 3px solid rgba(255,255,255,0.3);
+}
+
+/* VIP CARD */
+.ticket-card.vip {
+    border-top: 3px solid #c0c0c0;
+}
+
+/* VVIP CARD */
+.ticket-card.vvip {
+    border-top: 3px solid #c9a03d;
+}
+
+/* FOOTER */
+footer {
+    padding: 40px 20px;
+    text-align: center;
+    font-size: 12px;
+    opacity: 0.6;
+    background: transparent;
+    letter-spacing: 1px;
+}
+
+/* NAVIGASI */
+.navbar {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    padding: 20px;
+    background: rgba(0,0,0,0.5);
+    backdrop-filter: blur(5px);
+    position: sticky;
+    top: 0;
+    z-index: 20;
+}
+
+.navbar a {
+    color: white;
+    text-decoration: none;
+    letter-spacing: 3px;
+    font-size: 14px;
+    transition: opacity 0.3s;
+}
+
+.navbar a:hover {
+    opacity: 0.6;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+    .music-item {
+        max-width: 450px;
+    }
+    
+    .youtube-embed iframe {
+        height: 250px;
+    }
+}
+
+@media (max-width: 768px) {
+    .section {
+        padding: 50px 15px;
+    }
+    
+    .section h2 {
+        font-size: 22px;
+    }
+    
+    .track {
+        font-size: 14px;
+    }
+    
+    .youtube-embed iframe {
+        height: 220px;
+    }
+    
+    .about-photo {
+        width: 160px;
+    }
+    
+    .about-photo img {
+        width: 140px;
+        height: 140px;
+    }
+    
+    .about-name {
+        font-size: 14px;
+    }
+    
+    .navbar {
+        gap: 20px;
+    }
+    
+    .navbar a {
+        font-size: 10px;
+    }
+    
+    .merch-link {
+        padding: 15px 25px;
+    }
+    
+    .merch-link h3 {
+        font-size: 18px;
+    }
+    
+    .tour-date {
+        min-width: 200px;
+        padding: 15px;
+    }
+    
+    .tour-city {
+        font-size: 18px;
+    }
+    
+    .tour-day {
+        font-size: 16px;
+    }
+    
+    .ticket-price {
+        font-size: 26px;
+    }
+    
+    .ticket-type {
+        font-size: 20px;
+    }
+    
+    .ticket-button {
+        font-size: 12px;
+        padding: 10px 20px;
+    }
+    
+    .history-video-container {
+        margin: 30px 15px;
+        padding: 15px;
+    }
+    
+    .history-video-container h3 {
+        font-size: 16px;
+    }
+    
+    .history-caption {
+        font-size: 11px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGASI -->
+<div class="navbar">
+    <a href="#home">HOME</a>
+    <a href="#music">MUSIC</a>
+    <a href="#about">ABOUT</a>
+    <a href="#merch">MERCH</a>
+    <a href="#tour">TOUR</a>
+    <a href="#tickets">TICKETS</a>
+</div>
+
+<!-- HERO BACKGROUND -->
+<section class="hero" id="home"></section>
+
+<!-- SEMUA KONTEN -->
+<div class="global-overlay">
+    
+    <!-- DISCOGRAPHY SECTION -->
+    <section class="section" id="music">
+        <h2>DISCOGRAPHY</h2>
+        <div class="track">• Funeral Ritual (2026)</div>
+        <div class="track">• Echoes of Decay (2024)</div>
+        <div class="track">• Cold Northern Void (2022)</div>
+        <div class="track">• Black Clouds Gathering (2013)</div>
+    </section>
+
+    <!-- MUSIC SAMPLES - 3 LAGU -->
+    <section class="section">
+        <h2>BLACK CLOUDS GATHERING (2013)</h2>
+        <p class="track" style="margin-bottom: 20px; font-size: 14px;">Pest Productions</p>
+        
+        <div class="music-grid">
+            <div class="music-item">
+                <h3>FRAGMENTS OF LIGHT</h3>
+                <div class="album">Track 1</div>
+                <div class="youtube-embed">
+                    <iframe src="https://www.youtube.com/embed/IwWIMEmBCvk" 
+                        title="Vallendusk - Fragments of Light"
+                        frameborder="0" 
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                        allowfullscreen>
+                    </iframe>
+                </div>
+            </div>
+            
+            <div class="music-item">
+                <h3>AMONG THE GIANTS</h3>
+                <div class="album">Track 2</div>
+                <div class="youtube-embed">
+                    <iframe src="https://www.youtube.com/embed/HPazfzg7Ljo" 
+                        title="Vallendusk - Among the Giants"
+                        frameborder="0" 
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                        allowfullscreen>
+                    </iframe>
+                </div>
+            </div>
+            
+            <div class="music-item">
+                <h3>WINDSWEPT PLAIN</h3>
+                <div class="album">Track 3</div>
+                <div class="youtube-embed">
+                    <iframe src="https://www.youtube.com/embed/s7Z_yEI3KJA" 
+                        title="Vallendusk - Windswept Plain"
+                        frameborder="0" 
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                        allowfullscreen>
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION - DENGAN VIDEO SEJARAH -->
+    <section class="section" id="about">
+        <h2>ABOUT</h2>
+        <div class="subtitle" style="opacity: 0.6; font-size: 12px; letter-spacing: 2px; margin-bottom: 20px;">
+            ✦ THE HISTORY & THE SOULS BEHIND THE VOID ✦
+        </div>
+        
+        <!-- VIDEO SEJARAH VALLENDUSK -->
+        <div class="history-video-container">
+            <h3>⛧ THE HISTORY OF VALLENDUSK ⛧</h3>
+            <div class="sub">How It All Begins — From Bedroom Riffs to Black Clouds Over Asia</div>
+            
+            <div class="video-wrapper">
+                <iframe 
+                    src="https://www.youtube.com/embed/Qcfp8eFBfac" 
+                    title="VALLENDUSK - cadaspost interview (History)"
+                    frameborder="0" 
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                    allowfullscreen>
+                </iframe>
+            </div>
+            
+            <div class="history-caption">
+                <p><span class="history-highlight">✦ 2011 — 2026 ✦</span> Perjalanan Vallendusk dalam wawancara eksklusif bersama cadaspost.</p>
+                <p>▶ Terbentuk tahun 2011 di Jakarta, berawal dari <strong>Rizky, Valendino Mithos, & Danang Sugianto</strong> yang bereksperimen dengan atmospheric black metal.<br>
+                ▶ Atmosfer alam pegunungan & mitos Nusantara menjadi inspirasi utama dari musik mereka.<br>
+                ▶ Telah merilis 4 album penuh dan melakukan tur ke <strong>5 negara Asia</strong> termasuk Singapura, Malaysia, dan Thailand.</p>
+                <div class="history-badge">⚔ WATCH THE FULL STORY ⚔</div>
+            </div>
+        </div>
+        
+        <!-- LINEUP PERSONEL - NAMA SUDAH DIPERBARUI -->
+        <h2 style="font-size: 24px; margin-top: 40px;">THE LINEUP</h2>
+        <div class="about-grid">
+            <a href="rizky.html" class="about-link">
+                <div class="about-photo">
+                    <img src="rizky.png" alt="Rizky">
+                    <div class="about-name">RIZKY</div>
+                    <div class="about-role">GUITAR</div>
+                </div>
+            </a>
+            
+            <a href="valendino.html" class="about-link">
+                <div class="about-photo">
+                    <img src="valendino.png" alt="Valendino Mithos">
+                    <div class="about-name">VALENDINO MITHOS</div>
+                    <div class="about-role">LEAD GUITAR, COMPOSER</div>
+                </div>
+            </a>
+            
+            <a href="danang.html" class="about-link">
+                <div class="about-photo">
+                    <img src="danang.png" alt="Danang Sugianto">
+                    <div class="about-name">DANANG SUGIANTO</div>
+                    <div class="about-role">VOCALS</div>
+                </div>
+            </a>
+            
+            <a href="derick.html" class="about-link">
+                <div class="about-photo">
+                    <img src="derick.png" alt="Derick Prawira">
+                    <div class="about-name">DERICK PRAWIRA</div>
+                    <div class="about-role">DRUMS</div>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <!-- MERCH SECTION -->
+    <section class="section" id="merch">
+        <h2>MERCHANDISE</h2>
+        <div class="subtitle" style="opacity: 0.6; font-size: 12px; letter-spacing: 2px; margin-bottom: 20px;">
+            ✦ SUPPORT THE BAND ✦
+        </div>
+        
+        <a href="https://vallendusk-northernsilence.bandcamp.com/merch" target="_blank" class="merch-link">
+            <h3>⛧ OFFICIAL STORE ⛧</h3>
+            <p>Northern Silence Productions</p>
+        </a>
+        
+        <div class="merch-items">
+            <div class="merch-category">
+                <h4>VINYL</h4>
+                <p>Rp 350.000 - 450.000</p>
+            </div>
+            <div class="merch-category">
+                <h4>CD</h4>
+                <p>Rp 120.000 - 280.000</p>
+            </div>
+            <div class="merch-category">
+                <h4>CASSETTE</h4>
+                <p>Rp 80.000</p>
+            </div>
+            <div class="merch-category">
+                <h4>T-SHIRT</h4>
+                <p>Rp 400.000</p>
+            </div>
+        </div>
+        
+        <p class="track" style="margin-top: 25px; font-size: 12px;">
+            Vinyl • CD • Cassette • T-Shirt
+        </p>
+    </section>
+
+    <!-- TOUR SCHEDULE SECTION -->
+    <section class="section" id="tour">
+        <h2>TOUR SCHEDULE</h2>
+        <div class="subtitle" style="opacity: 0.6; font-size: 12px; letter-spacing: 2px; margin-bottom: 20px;">
+            ✦ BLACK CLOUDS OVER ASIA 2026 ✦
+        </div>
+        
+        <div class="tour-grid">
+            <div class="tour-date">
+                <div class="tour-day">FRI · 15 MAY 2026</div>
+                <div class="tour-city">PONTIANAK</div>
+                <div class="tour-venue">Borneo Metal Fest</div>
+                <div class="tour-info">w/ Pure Wrath, Infernal Execrator</div>
+            </div>
+            
+            <div class="tour-date">
+                <div class="tour-day">SAT · 23 MAY 2026</div>
+                <div class="tour-city">JAKARTA</div>
+                <div class="tour-venue">Rossini Club</div>
+                <div class="tour-info">w/ DeadSquad, Noxa</div>
+            </div>
+            
+            <div class="tour-date">
+                <div class="tour-day">SAT · 30 MAY 2026</div>
+                <div class="tour-city">BANDUNG</div>
+                <div class="tour-venue">Lapangan Gasibu</div>
+                <div class="tour-info">w/ Asphyxia, Armageddon Holocaust</div>
+            </div>
+            
+            <div class="tour-date">
+                <div class="tour-day">SAT · 06 JUN 2026</div>
+                <div class="tour-city">SURABAYA</div>
+                <div class="tour-venue">Ekspresion Music Center</div>
+                <div class="tour-info">w/ Siksakubur, Tengkorak</div>
+            </div>
+            
+            <div class="tour-date">
+                <div class="tour-day">SAT · 13 JUN 2026</div>
+                <div class="tour-city">SINGAPURA</div>
+                <div class="tour-venue">Phil Studio</div>
+                <div class="tour-info">w/ Impiety, Rudra</div>
+            </div>
+            
+            <div class="tour-date">
+                <div class="tour-day">SAT · 20 JUN 2026</div>
+                <div class="tour-city">KUALA LUMPUR</div>
+                <div class="tour-venue">Rumah Api</div>
+                <div class="tour-info">w/ Silent Death, XPDC</div>
+            </div>
+        </div>
+        
+        <p class="track" style="margin-top: 30px; font-size: 11px;">
+            More dates to be announced — Stay tuned
+        </p>
+    </section>
+
+    <!-- TICKETING SECTION -->
+    <section class="section" id="tickets">
+        <h2>TICKETS</h2>
+        <div class="subtitle" style="opacity: 0.6; font-size: 12px; letter-spacing: 2px; margin-bottom: 20px;">
+            ✦ SECURE YOUR PLACE IN THE VOID ✦
+        </div>
+        
+        <div class="ticket-grid">
+            <div class="ticket-card regular">
+                <div class="ticket-type">REGULAR</div>
+                <div class="ticket-price">Rp 400.000</div>
+                <ul class="ticket-benefits">
+                    <li>General admission access</li>
+                    <li>Concert entry</li>
+                    <li>Digital streaming access</li>
+                </ul>
+                <a href="#" class="ticket-button">PURCHASE →</a>
+            </div>
+            
+            <div class="ticket-card vip">
+                <div class="ticket-type">✦ VIP ✦</div>
+                <div class="ticket-price">Rp 900.000</div>
+                <ul class="ticket-benefits">
+                    <li>Priority entry access</li>
+                    <li>Exclusive VIP area</li>
+                    <li>Meet & greet with the band</li>
+                    <li>Official tour poster (signed)</li>
+                    <li>Commemorative laminate & lanyard</li>
+                </ul>
+                <a href="#" class="ticket-button">PURCHASE →</a>
+            </div>
+            
+            <div class="ticket-card vvip">
+                <div class="ticket-type">⛧ VVIP ⛧</div>
+                <div class="ticket-price">Rp 1.500.000</div>
+                <ul class="ticket-benefits">
+                    <li>All VIP benefits</li>
+                    <li>Backstage access</li>
+                    <li>Exclusive VVIP lounge</li>
+                    <li>Professional photo session with band</li>
+                    <li>Limited edition merch bundle</li>
+                    <li>Soundcheck invitation</li>
+                </ul>
+                <a href="#" class="ticket-button">PURCHASE →</a>
+            </div>
+        </div>
+        
+        <p class="track" style="margin-top: 30px; font-size: 11px;">
+            Limited tickets available — Secure yours now
+        </p>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <p>© Vallendusk — Indonesian Atmospheric Black Metal</p>
+        <p style="margin-top: 10px; font-size: 10px;">Est. 2011 | "Black Clouds Gathering" MMXIII | "Homeward Path" MMXV</p>
+    </footer>
+    
+</div>
+
+</body>
+</html>

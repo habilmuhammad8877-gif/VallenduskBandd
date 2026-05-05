@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valendino Mithos - Vallendusk</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: rgb(34, 42, 29);
+    color: rgb(255, 255, 255);
+    font-family: "Courier New", monospace;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: url("https://grainy-gradients.vercel.app/noise.svg");
+    opacity: 0.12;
+    pointer-events: none;
+    z-index: 10;
+}
+
+.global-overlay {
+    position: relative;
+    z-index: 2;
+    background: linear-gradient(
+        to bottom,
+        rgba(37, 35, 35, 0.3) 0%,
+        rgba(10, 10, 10, 0.7) 30%,
+        rgba(20, 20, 25, 0.9) 60%,
+        rgb(15, 15, 18) 100%
+    );
+    min-height: 100vh;
+}
+
+.navbar {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    padding: 20px;
+    background: rgba(0,0,0,0.5);
+    backdrop-filter: blur(5px);
+    position: sticky;
+    top: 0;
+    z-index: 20;
+}
+
+.navbar a {
+    color: white;
+    text-decoration: none;
+    letter-spacing: 3px;
+    font-size: 14px;
+    transition: opacity 0.3s;
+}
+
+.navbar a:hover {
+    opacity: 0.6;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 60px 30px;
+}
+
+.back-button {
+    display: inline-block;
+    margin-bottom: 30px;
+    color: #c9a03d;
+    text-decoration: none;
+    letter-spacing: 2px;
+    font-size: 12px;
+    transition: opacity 0.3s;
+}
+
+.back-button:hover {
+    opacity: 0.7;
+}
+
+.profile-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 50px;
+    align-items: flex-start;
+}
+
+.profile-photo {
+    flex: 1;
+    min-width: 250px;
+    text-align: center;
+}
+
+.profile-photo img {
+    width: 280px;
+    height: 280px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 3px solid rgba(201,160,61,0.5);
+    filter: grayscale(40%) contrast(120%);
+    transition: all 0.3s ease;
+}
+
+.profile-photo img:hover {
+    filter: grayscale(0%) contrast(100%);
+    border-color: #c9a03d;
+}
+
+.profile-info {
+    flex: 2;
+    min-width: 280px;
+}
+
+.profile-info h1 {
+    font-size: 32px;
+    letter-spacing: 4px;
+    margin-bottom: 10px;
+    color: #c9a03d;
+}
+
+.profile-info .role {
+    font-size: 14px;
+    opacity: 0.7;
+    letter-spacing: 3px;
+    margin-bottom: 25px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+}
+
+.bio-section {
+    margin: 25px 0;
+}
+
+.bio-section h3 {
+    font-size: 16px;
+    letter-spacing: 3px;
+    margin-bottom: 10px;
+    color: #c9a03d;
+}
+
+.bio-section p {
+    font-size: 13px;
+    line-height: 1.6;
+    opacity: 0.8;
+}
+
+.bio-section ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+.bio-section li {
+    font-size: 13px;
+    margin: 8px 0;
+    opacity: 0.8;
+    padding-left: 20px;
+    position: relative;
+}
+
+.bio-section li::before {
+    content: "⛧";
+    position: absolute;
+    left: 0;
+    color: #c9a03d;
+    font-size: 10px;
+}
+
+.discography-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.discography-list span {
+    background: rgba(0,0,0,0.4);
+    border: 1px solid rgba(255,255,255,0.1);
+    padding: 5px 12px;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.gear-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.gear-list span {
+    background: rgba(0,0,0,0.4);
+    border: 1px solid rgba(201,160,61,0.3);
+    padding: 4px 10px;
+    font-size: 11px;
+}
+
+footer {
+    padding: 40px 20px;
+    text-align: center;
+    font-size: 12px;
+    opacity: 0.6;
+}
+
+@media (max-width: 768px) {
+    .navbar {
+        gap: 20px;
+    }
+    .navbar a {
+        font-size: 10px;
+    }
+    .container {
+        padding: 40px 20px;
+    }
+    .profile-info h1 {
+        font-size: 24px;
+    }
+    .profile-photo img {
+        width: 200px;
+        height: 200px;
+    }
+}
+</style>
+</head>
+
+<body>
+<div class="navbar">
+    <a href="index.html">HOME</a>
+    <a href="index.html#music">MUSIC</a>
+    <a href="index.html#about">ABOUT</a>
+    <a href="index.html#merch">MERCH</a>
+    <a href="index.html#tour">TOUR</a>
+    <a href="index.html#tickets">TICKETS</a>
+</div>
+
+<div class="global-overlay">
+    <div class="container">
+        <a href="LandingPage.html" class="back-button">← BACK TO LINEUP</a>
+        
+        <div class="profile-grid">
+            <div class="profile-photo">
+                <img src="valendino.png" alt="Valendino Mithos">
+            </div>
+            <div class="profile-info">
+                <h1>VALENDINO MITHOS</h1>
+                <div class="role">LEAD GUITAR · COMPOSER · FOUNDER</div>
+                
+                <div class="bio-section">
+                    <h3>✦ BIOGRAPHY</h3>
+                    <p>Valendino Mithos adalah pendiri, komposer utama, dan lead gitaris Vallendusk. Dialah yang menciptakan signature sound atmospheric black metal band ini, menggabungkan melodi dingin khas Skandinavia dengan nuansa mistis Nusantara. Sebagai otak kreatif di balik hampir seluruh komposisi, ia telah menulis lebih dari 30 lagu untuk Vallendusk sejak 2011.</p>
+                </div>
+                
+                <div class="bio-section">
+                    <h3>✦ PERSONAL DETAILS</h3>
+                    <ul>
+                        <li>Nama Lengkap: Valendino Mithos</li>
+                        <li>Tempat/Tanggal Lahir: Bandung, 8 Agustus 1988</li>
+                        <li>Bergabung: 2011 (Founder) - sekarang</li>
+                        <li>Posisi: Lead Guitar, Main Composer, Songwriter</li>
+                    </ul>
+                </div>
+                
+                <div class="bio-section">
+                    <h3>✦ GEAR & EQUIPMENT</h3>
+                    <div class="gear-list">
+                        <span>Jackson Soloist SL2</span>
+                        <span>Marshall JCM800</span>
+                        <span>Line 6 Helix</span>
+                        <span>Digitech Whammy</span>
+                        <span>TC Electronic Delay</span>
+                    </div>
+                </div>
+                
+                <div class="bio-section">
+                    <h3>✦ COMPOSITION CREDITS</h3>
+                    <ul>
+                        <li>All songs on Black Clouds Gathering (2013)</li>
+                        <li>All songs on Homeward Path (2015)</li>
+                        <li>All songs on Cold Northern Void (2022)</li>
+                        <li>All songs on Echoes of Decay (2024)</li>
+                        <li>All songs on Funeral Ritual (2026)</li>
+                    </ul>
+                </div>
+                
+                <div class="bio-section">
+                    <h3>✦ INFLUENCES</h3>
+                    <p>Emperor, Immortal, Summoning, Agalloch, dan gamelan Jawa.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    <footer>
+        <p>© Vallendusk — Indonesian Atmospheric Black Metal</p>
+    </footer>
+</div>
+</body>
+</html>
